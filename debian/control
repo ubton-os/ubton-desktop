@@ -53,6 +53,8 @@ Depends: ${misc:Depends},
  xdg-user-dirs,
  xwallpaper,
  x11-xserver-utils,
+ x11-utils,
+ libnotify-bin,
  dbus-x11,
  default-dbus-session-bus | dbus-session-bus
 Recommends: ubton-firefox, plymouth, plymouth-themes
