@@ -44,7 +44,18 @@ if command -v pcmanfm >/dev/null 2>&1; then
     pcmanfm --desktop >/dev/null 2>&1 &
 fi
 
+# The "Install Ubton OS" GRUB entry adds ubton.installer=1 and expects the
+# installer to open on its own. The live session has passwordless sudo for it.
+install_boot=0
+if grep -qw 'ubton.installer=1' /proc/cmdline 2>/dev/null; then
+    install_boot=1
+fi
+
 # First-run welcome, a moment after the desktop is usable.
-if [ -x /usr/bin/ubton-welcome ]; then
+if [ "$install_boot" -eq 0 ] && [ -x /usr/bin/ubton-welcome ]; then
     (sleep 2; ubton-welcome --if-first-run) >/dev/null 2>&1 &
+fi
+
+if [ "$install_boot" -eq 1 ] && [ -x /usr/bin/ubton-installer ]; then
+    (sleep 3; ubton-installer) >/dev/null 2>&1 &
 fi
