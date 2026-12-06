@@ -1,0 +1,8 @@
+#!/bin/sh
+# Open the Ubton documentation.
+set -eu
+url="https://github.com/ubton-os/ubton#readme"
+if command -v xdg-open >/dev/null 2>&1; then
+    exec xdg-open "$url"
+fi
+exec ubton-browser "$url"

@@ -1,0 +1,40 @@
+# Ubton OS application menu.
+# Curated rather than generated: every entry is one a 1 GB machine can run.
+
+menu "Applications" {
+    prog "Firefox" ubton-browser ubton-browser
+    prog "Files" ubton-files ubton-files
+    prog "Terminal" ubton-terminal ubton-terminal
+    prog "Text Editor" accessories-text-editor mousepad
+    separator
+    prog "Image Viewer" image-viewer gpicview
+    prog "Document Viewer" x-office-document mupdf
+    prog "Media Player" multimedia-player mpv
+    prog "Archive Manager" package-x-generic xarchiver
+    prog "Calculator" accessories-calculator galculator
+    separator
+    prog "Software" system-software-install synaptic
+    prog "All Applications" ubton-menu rofi -show drun
+}
+
+menu "Settings" {
+    prog "Network Connections" preferences-system-network nm-connection-editor
+    prog "Display" video-display lxrandr
+    prog "Sound" multimedia-volume-control pavucontrol
+    prog "Bluetooth" bluetooth blueman-manager
+    prog "Keyboard Layout" input-keyboard setxkbmap -layout us
+    separator
+    prog "Firefox Policies" web-browser xdg-open /usr/share/ubton/firefox/README.md
+}
+
+menu "System" {
+    prog "Install Ubton" ubton-install ubton-installer
+    prog "Welcome" ubton-logo ubton-welcome
+    prog "About Ubton" ubton-about ubton-about
+    prog "Documentation" ubton-help ubton-docs
+    separator
+    prog "Lock Screen" system-lock-screen ubton-lock
+    prog "Log Out" system-log-out ubton-logout
+    prog "Reboot" system-reboot systemctl reboot
+    prog "Shut Down" system-shutdown systemctl poweroff
+}

@@ -1,0 +1,45 @@
+#!/bin/sh
+# About Ubton OS: identity, base, kernel and memory.
+set -eu
+
+# shellcheck disable=SC1091
+. /etc/os-release 2>/dev/null || true
+# shellcheck disable=SC1091
+if [ -r /etc/ubton/build-info ]; then
+    . /etc/ubton/build-info 2>/dev/null || true
+fi
+
+pretty="${PRETTY_NAME:-Ubton OS}"
+base="${UBTON_BASE:-Ubuntu 24.04 LTS (noble)}"
+build="${UBTON_BUILD_DATE:-unknown}"
+packages="${UBTON_PACKAGE_COUNT:-unknown}"
+kernel=$(uname -r 2>/dev/null || echo unknown)
+arch=$(uname -m 2>/dev/null || echo unknown)
+mem=$(awk '/MemTotal/ {printf "%d MB", $2 / 1024}' /proc/meminfo 2>/dev/null || echo unknown)
+
+text="<b>${pretty}</b>
+
+Built on ${base}
+Kernel ${kernel} (${arch})
+Memory ${mem}
+Packages ${packages}
+Build ${build}
+
+Ubton OS is free software. The base system is Ubuntu, published by
+Canonical. Ubton adds the Feather desktop, Firefox tuning and the
+low-memory profile.
+
+https://github.com/ubton-os"
+
+rc=0
+yad --center --width=520 --height=400 \
+    --title="About Ubton OS" \
+    --window-icon=ubton-logo \
+    --image=ubton-logo --image-on-top \
+    --text="$text" --text-align=center \
+    --button="Close:0" --button="Website:2" || rc=$?
+
+if [ "$rc" -eq 2 ]; then
+    xdg-open "https://github.com/ubton-os" >/dev/null 2>&1 || true
+fi
+exit 0

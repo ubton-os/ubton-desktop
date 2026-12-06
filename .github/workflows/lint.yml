@@ -1,0 +1,21 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+      - name: Shell scripts
+        run: shellcheck files/usr/bin/* files/usr/lib/ubton/* debian/postinst
+      - name: Python
+        run: python3 -m py_compile tools/generate-assets.py
+      - name: Layout
+        run: make check

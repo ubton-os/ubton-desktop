@@ -1,0 +1,18 @@
+@theme "ubton"
+
+configuration {
+    modi: "drun,run,window";
+    font: "Inter 11";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "Applications";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+    sorting-method: "fzf";
+    terminal: "lxterminal";
+    cycle: false;
+    matching: "fuzzy";
+    tokenize: true;
+    case-smart: true;
+}

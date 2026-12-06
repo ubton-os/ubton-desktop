@@ -1,0 +1,50 @@
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#10231f"
+terminal-font: "DejaVu Sans Mono Regular 14"
+
++ label {
+    top = 9%
+    left = 0
+    width = 100%
+    align = "center"
+    color = "#f4efe6"
+    font = "DejaVu Sans Bold 34"
+    text = "Ubton OS"
+}
+
++ label {
+    top = 16%
+    left = 0
+    width = 100%
+    align = "center"
+    color = "#a8b5af"
+    font = "DejaVu Sans Regular 14"
+    text = "Lean by design. Ubuntu by nature."
+}
+
++ boot_menu {
+    left = 15%
+    top = 30%
+    width = 70%
+    height = 48%
+    item_font = "DejaVu Sans Regular 16"
+    item_color = "#f4efe6"
+    selected_item_color = "#ffffff"
+    item_height = 36
+    item_padding = 8
+    item_spacing = 6
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = true
+    scrollbar_width = 8
+}
+
++ label {
+    top = 88%
+    left = 0
+    width = 100%
+    align = "center"
+    color = "#6f837c"
+    font = "DejaVu Sans Regular 12"
+    text = "Ubton OS 1.0 Feather  ·  Ubuntu 24.04 LTS"
+}

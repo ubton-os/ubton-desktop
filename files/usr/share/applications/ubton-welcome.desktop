@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Ubton
+Comment=First steps, documentation and installation
+Exec=ubton-welcome
+TryExec=ubton-welcome
+Icon=ubton-logo
+Terminal=false
+Categories=System;
+Keywords=ubton;welcome;install;help;
+StartupNotify=true

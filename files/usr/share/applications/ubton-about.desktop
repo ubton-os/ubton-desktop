@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=About Ubton
+Comment=Version, base and build information
+Exec=ubton-about
+TryExec=ubton-about
+Icon=ubton-about
+Terminal=false
+Categories=System;
+Keywords=about;version;ubton;
+StartupNotify=true

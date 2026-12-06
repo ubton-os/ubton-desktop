@@ -1,0 +1,12 @@
+# Ubton OS GTK2 defaults for the few GTK2 applications in the image.
+gtk-theme-name = "Arc-Dark"
+gtk-icon-theme-name = "Papirus-Dark"
+gtk-font-name = "Inter 10"
+gtk-cursor-theme-name = "Adwaita"
+gtk-cursor-theme-size = 20
+gtk-enable-event-sounds = 0
+gtk-enable-input-feedback-sounds = 0
+gtk-xft-antialias = 1
+gtk-xft-hinting = 1
+gtk-xft-hintstyle = "hintslight"
+gtk-xft-rgba = "rgb"

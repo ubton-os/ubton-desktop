@@ -1,0 +1,21 @@
+#!/bin/sh
+# Save a screenshot to ~/Pictures/Screenshots and tell the user.
+set -eu
+
+dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$dir"
+file="$dir/ubton-$(date +%Y-%m-%d-%H%M%S).png"
+
+if command -v scrot >/dev/null 2>&1; then
+    scrot -q 92 "$file"
+elif command -v import >/dev/null 2>&1; then
+    import -window root "$file"
+else
+    echo "No screenshot tool installed" >&2
+    exit 1
+fi
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -i ubton-logo "Screenshot saved" "$file" || true
+fi
+printf '%s\n' "$file"

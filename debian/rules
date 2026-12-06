@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+# Ubton desktop packaging. The source tree already contains the files that
+# are installed, so debhelper only has to place them and refresh caches.
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+override_dh_auto_build:
+override_dh_auto_test:
+override_dh_auto_install:
+
+override_dh_installdocs:
+	dh_installdocs README.md TRADEMARK.md
+
+override_dh_installchangelogs:
+	dh_installchangelogs

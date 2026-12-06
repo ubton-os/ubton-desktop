@@ -1,0 +1,32 @@
+#!/bin/sh
+# Idempotent per-user setup, run once per account.
+set -eu
+
+marker="$HOME/.config/ubton/first-run-done"
+[ -f "$marker" ] && exit 0
+
+mkdir -p "$HOME/.config/ubton" "$HOME/Pictures/Screenshots" "$HOME/.local/share"
+chmod 0700 "$HOME/.config/ubton" 2>/dev/null || true
+
+if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    xdg-user-dirs-update >/dev/null 2>&1 || true
+fi
+
+# If a user was created before ubton-desktop was installed, give them the
+# Ubton wallpaper without overwriting a configuration they already changed.
+if [ ! -f "$HOME/.config/pcmanfm/default/pcmanfm.conf" ]; then
+    mkdir -p "$HOME/.config/pcmanfm/default"
+    cat > "$HOME/.config/pcmanfm/default/pcmanfm.conf" <<'EOF'
+[desktop]
+wallpaper=/usr/share/backgrounds/ubton/ubton-wallpaper-1920x1080.jpg
+wallpaper_mode=4
+desktop_bg=#10231f
+desktop_fg=#f4efe6
+desktop_shadow=#000000
+show_wm_menu=0
+sort=2
+show_hidden=0
+EOF
+fi
+
+date -u +%Y-%m-%dT%H:%M:%SZ > "$marker"

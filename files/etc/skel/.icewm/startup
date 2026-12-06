@@ -1,0 +1,3 @@
+#!/bin/sh
+# IceWM runs this after the window manager is up.
+exec /usr/lib/ubton/session-start

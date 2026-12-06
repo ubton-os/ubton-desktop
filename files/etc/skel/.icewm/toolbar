@@ -1,0 +1,10 @@
+# Ubton OS quick launch toolbar.
+# The visible panel is tint2; this file keeps IceWM's toolbar usable if a
+# user turns ShowTaskBar back on.
+
+prog "Firefox" ubton-browser ubton-browser
+prog "Files" ubton-files pcmanfm
+prog "Terminal" ubton-terminal lxterminal
+separator
+prog "Install Ubton" ubton-install ubton-installer
+prog "Settings" preferences-system rofi -show drun

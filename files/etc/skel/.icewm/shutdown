@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stop the helpers that IceWM started. Keep this quiet and idempotent.
+for p in tint2 volumeicon nm-applet blueman-applet pcmanfm; do
+    pkill -TERM -x "$p" 2>/dev/null || true
+done
+exit 0

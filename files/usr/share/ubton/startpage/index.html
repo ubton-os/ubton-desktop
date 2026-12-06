@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubton OS</title>
+<style>
+  :root {
+    --ink: #10231f;
+    --ink-2: #0b1b18;
+    --teal: #14a085;
+    --teal-dim: #0f8b78;
+    --sand: #f4efe6;
+    --muted: #a8b5af;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(1100px 600px at 78% 12%, #143b32 0%, transparent 60%),
+      radial-gradient(900px 600px at 8% 92%, #123029 0%, transparent 55%),
+      linear-gradient(160deg, #091714 0%, #122f28 100%);
+    color: var(--sand);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+  }
+  .logo { width: 96px; height: 96px; display: block; margin: 0 auto 22px; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 700; }
+  .tag { color: var(--muted); font-size: 16px; margin: 0 0 30px; }
+  form { display: flex; gap: 10px; margin: 0 auto 28px; max-width: 560px; }
+  input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--sand);
+    background: rgba(9, 23, 20, 0.72);
+    border: 1px solid #23443b;
+    border-radius: 12px;
+    outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(20, 160, 133, 0.18); }
+  input::placeholder { color: #7d918a; }
+  button {
+    padding: 14px 22px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #06201a;
+    background: var(--teal);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  button:hover { background: #18b495; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: var(--sand);
+    text-decoration: none;
+    font-size: 14px;
+    background: rgba(9, 23, 20, 0.55);
+    border: 1px solid #1f3a33;
+    border-radius: 999px;
+  }
+  nav a:hover { border-color: var(--teal); color: #ffffff; }
+  footer { margin-top: 40px; color: #6f837c; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  @media (max-width: 520px) {
+    h1 { font-size: 32px; }
+    form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="ubton-logo.svg" alt="Ubton OS">
+  <h1>Ubton OS</h1>
+  <p class="tag">Lean by design. Ubuntu by nature.</p>
+
+  <form action="https://duckduckgo.com/" method="get" role="search">
+    <input type="search" name="q" placeholder="Search the web privately" aria-label="Search the web" autofocus>
+    <button type="submit">Search</button>
+  </form>
+
+  <nav aria-label="Ubton links">
+    <a href="https://github.com/ubton-os/ubton">Handbook</a>
+    <a href="https://github.com/ubton-os/ubton/releases">Release notes</a>
+    <a href="https://github.com/ubton-os">Project</a>
+    <a href="https://github.com/ubton-os/ubton/issues">Report a problem</a>
+  </nav>
+
+  <footer>Ubton 1.0 · Feather · Ubuntu 24.04 LTS</footer>
+</main>
+</body>
+</html>

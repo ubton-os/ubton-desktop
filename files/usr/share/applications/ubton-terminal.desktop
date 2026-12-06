@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Ubton terminal
+Exec=ubton-terminal
+TryExec=ubton-terminal
+Icon=ubton-terminal
+Terminal=false
+NoDisplay=true
+Categories=System;TerminalEmulator;
+StartupNotify=true

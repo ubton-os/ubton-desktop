@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ubton Documentation
+Comment=Read the Ubton handbook and release notes
+Exec=ubton-docs
+TryExec=ubton-docs
+Icon=ubton-help
+Terminal=false
+Categories=System;Documentation;
+Keywords=docs;help;manual;ubton;
+StartupNotify=true

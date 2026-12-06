@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Comment=Ubton file manager
+Exec=ubton-files %U
+TryExec=ubton-files
+Icon=ubton-files
+Terminal=false
+NoDisplay=true
+Categories=System;FileManager;
+MimeType=inode/directory;
+StartupNotify=true

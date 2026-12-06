@@ -1,0 +1,25 @@
+# Ubton OS global shortcuts.
+# IceWM reads this file at startup and on "icewm --restart".
+
+# Launcher and everyday apps
+key "Super+space"      rofi -show drun
+key "Super+Return"     lxterminal
+key "Super+e"          pcmanfm
+key "Super+b"          ubton-browser
+key "Super+i"          ubton-installer
+key "Super+l"          ubton-lock
+key "Print"            ubton-screenshot
+
+# Window management (IceWM built-in actions)
+key "Super+q"          close
+key "Super+f"          maximize
+key "Super+m"          minimize
+key "Super+d"          showDesktop
+
+# Media and volume
+key "XF86AudioRaiseVolume"  pactl set-sink-volume @DEFAULT_SINK@ +5%
+key "XF86AudioLowerVolume"  pactl set-sink-volume @DEFAULT_SINK@ -5%
+key "XF86AudioMute"         pactl set-sink-mute @DEFAULT_SINK@ toggle
+key "XF86AudioPlay"         playerctl play-pause
+key "XF86AudioNext"         playerctl next
+key "XF86AudioPrev"         playerctl previous

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lock the session with light-locker.
+set -eu
+if command -v light-locker-command >/dev/null 2>&1; then
+    exec light-locker-command -l
+fi
+if command -v xsecurelock >/dev/null 2>&1; then
+    exec xsecurelock
+fi
+echo "No screen locker installed" >&2
+exit 1

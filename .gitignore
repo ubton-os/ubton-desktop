@@ -1,0 +1,22 @@
+# Build output
+/debian/.debhelper/
+/debian/ubton-desktop/
+/debian/files
+/debian/debhelper-build-stamp
+/debian/*.substvars
+/debian/*.debhelper.log
+/debian/*.postinst.debhelper
+/debian/*.prerm.debhelper
+/debian/*.postrm.debhelper
+/debian/*.preinst.debhelper
+/*.deb
+/*.buildinfo
+/*.changes
+/*.dsc
+/*.tar.*
+/../ubton-desktop_*
+
+# Tooling
+__pycache__/
+*.pyc
+.venv/

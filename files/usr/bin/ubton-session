@@ -1,0 +1,22 @@
+#!/bin/sh
+# Ubton OS X11 session entry point. LightDM starts this through
+# /usr/share/xsessions/ubton.desktop.
+set -eu
+
+export XDG_CURRENT_DESKTOP=Ubton
+export XDG_SESSION_DESKTOP=ubton
+export XDG_SESSION_TYPE=x11
+export DESKTOP_SESSION=ubton
+export MALLOC_ARENA_MAX=2
+export GTK_OVERLAY_SCROLLING=0
+
+# Cheap and idempotent; makes Downloads/Pictures/Documents exist even when a
+# user was created without running xdg-user-dirs.
+if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    xdg-user-dirs-update >/dev/null 2>&1 || true
+fi
+
+# One-time per-user setup. Never fail the session because of it.
+/usr/lib/ubton/first-run >/dev/null 2>&1 || true
+
+exec icewm

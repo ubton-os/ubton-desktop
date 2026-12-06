@@ -1,0 +1,4 @@
+#!/bin/sh
+# End the IceWM session and return to LightDM.
+set -eu
+pkill -TERM -x icewm 2>/dev/null || true

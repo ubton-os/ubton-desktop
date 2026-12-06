@@ -1,0 +1,96 @@
+# Ubton OS IceWM preferences.
+# Tuned for 1 GB RAM and a spinning disk: no compositor, no transparency,
+# outline moves and resizes instead of opaque redraws.
+
+Theme="Ubton"
+ThemeDescription="Ubton Feather"
+
+# ---------------------------------------------------------------- fonts -----
+FontNameXft="Inter:size=10"
+TitleFontNameXft="Inter:size=10:bold"
+MenuFontNameXft="Inter:size=10"
+MenuTitleFontNameXft="Inter:size=10:bold"
+TaskBarFontNameXft="Inter:size=9"
+ToolTipFontNameXft="Inter:size=9"
+StatusFontNameXft="Inter:size=9"
+QuickSwitchFontNameXft="Inter:size=10"
+ListBoxFontNameXft="Inter:size=10"
+InputFontNameXft="Inter:size=10"
+LabelFontNameXft="Inter:size=10"
+ClockFontNameXft="Inter:size=9"
+ApmFontNameXft="Inter:size=9"
+
+# --------------------------------------------------------------- icons ------
+IconPath="/usr/share/icons/Papirus/48x48/apps:/usr/share/icons/Papirus-Dark/48x48/apps:/usr/share/icons/hicolor/48x48/apps:/usr/share/pixmaps:/usr/share/icons"
+IconSize=32
+
+# --------------------------------------------------------------- panel ------
+# tint2 is the panel; the IceWM taskbar stays out of the way.
+ShowTaskBar=0
+TaskBarAtTop=0
+TaskBarAutoHide=0
+TaskBarShowClock=1
+TaskBarShowCPUStatus=0
+TaskBarShowMEMStatus=0
+TaskBarShowNetStatus=0
+TaskBarShowMailboxStatus=0
+TaskBarShowAPMStatus=0
+TaskBarShowWindows=1
+TaskBarShowWorkspaces=1
+TaskBarShowTray=1
+
+# ------------------------------------------------------------- windows ------
+FocusMode=1
+AutoRaise=0
+RaiseOnClick=1
+ClickToFocus=1
+OpaqueMove=0
+OpaqueResize=0
+SmartPlacement=1
+SnapToWindows=1
+SnapToScreen=1
+EdgeResistance=0
+WorkspaceNames="1","2","3","4"
+Workspaces=4
+ShowWorkspaceScrollOnMonitor=0
+TaskBarShowAllWindows=0
+TaskBarShowTransientWindows=1
+TaskBarTaskGrouping=2
+
+# -------------------------------------------------------------- desktop -----
+DesktopBackgroundImage=""
+DesktopBackgroundScaled=0
+DesktopBackgroundColor="#10231f"
+RootCommand=""
+
+# --------------------------------------------------------------- menu -------
+MenuFile="menu"
+ShowMenuBar=0
+MenuMouseTracking=1
+MenuMaxHeight=80
+MenuMaxWidth=80
+MenuIconSize=24
+
+# -------------------------------------------------------------- mouse -------
+UseMouseWheel=1
+MouseWheelScrollDelta=2
+ScrollContainers=1
+ScrollBoxSize=1
+
+# -------------------------------------------------------------- misc --------
+MultiByte=1
+ShowHelp=0
+ShowAbout=0
+ShowSessionMenu=1
+ShutdownCommand="systemctl poweroff"
+RebootCommand="systemctl reboot"
+SuspendCommand="systemctl suspend"
+ClockCommand=""
+MailCommand=""
+MonitorCommand=""
+NetworkCommand="nm-connection-editor"
+HelpCommand="xdg-open https://github.com/ubton-os/ubton#readme"
+RunCommand="rofi -show run"
+WindowListCommand="rofi -show window"
+KeyboardCommand=""
+MouseCommand=""

@@ -1,0 +1,87 @@
+/* Ubton OS rofi theme. Ink background, teal selection, sand text. */
+
+* {
+    bg: #10231fe6;
+    bg-alt: #0b1b18f2;
+    fg: #f4efe6;
+    fg-dim: #a8b5af;
+    accent: #14a085;
+    urgent: #e8a33d;
+    border: #1f3a33;
+
+    background-color: @bg;
+    text-color: @fg;
+    border-color: @border;
+    font: "Inter 11";
+}
+
+window {
+    width: 620px;
+    padding: 0;
+    border: 1px;
+    border-radius: 14px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding: 14px;
+    spacing: 10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    background-color: @bg-alt;
+    border-radius: 10px;
+    padding: 10px 14px;
+    spacing: 10px;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search applications, commands and windows";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 4px;
+    scrollbar: false;
+    fixed-height: false;
+    border: 0;
+}
+
+element {
+    padding: 8px 10px;
+    spacing: 10px;
+    border-radius: 8px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: #ffffff;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+element selected urgent {
+    background-color: @urgent;
+    text-color: #10231f;
+}

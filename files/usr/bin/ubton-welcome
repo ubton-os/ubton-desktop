@@ -1,0 +1,60 @@
+#!/bin/sh
+# Ubton welcome window. Shown once per user, and from the System menu.
+set -eu
+
+first_run=0
+if [ "${1:-}" = "--if-first-run" ]; then
+    first_run=1
+fi
+
+marker="$HOME/.config/ubton/welcome-shown"
+if [ "$first_run" -eq 1 ] && [ -f "$marker" ]; then
+    exit 0
+fi
+mkdir -p "$(dirname "$marker")" 2>/dev/null || true
+: > "$marker" 2>/dev/null || true
+
+command -v yad >/dev/null 2>&1 || exit 0
+
+# shellcheck disable=SC1091
+. /etc/os-release 2>/dev/null || true
+pretty="${PRETTY_NAME:-Ubton OS}"
+
+if command -v ubton-installer >/dev/null 2>&1; then
+    body="<b>${pretty}</b>
+
+A lean Ubuntu 24.04 LTS desktop built for 1 GB of RAM and older disks.
+
+• Firefox is tuned and ships with uBlock Origin
+• Security updates install automatically, without snapd
+• The live session runs entirely from memory
+
+You are in the live session. Install Ubton to keep your changes."
+    set -- --button="Close:0" --button="Documentation:2" --button="Install Ubton:1"
+else
+    body="<b>${pretty}</b>
+
+A lean Ubuntu 24.04 LTS desktop built for 1 GB of RAM and older disks.
+
+• Firefox is tuned and ships with uBlock Origin
+• Security updates install automatically, without snapd
+• Everything in the Feather desktop is lightweight by design
+
+Thank you for running Ubton."
+    set -- --button="Close:0" --button="Documentation:2"
+fi
+
+rc=0
+yad --center --width=560 --height=430 \
+    --title="Welcome to Ubton OS" \
+    --window-icon=ubton-logo \
+    --image=ubton-logo --image-on-top \
+    --text="$body" --text-align=center \
+    --buttons-layout=end \
+    "$@" || rc=$?
+
+case "$rc" in
+    1) command -v ubton-installer >/dev/null 2>&1 && ubton-installer ;;
+    2) ubton-docs ;;
+esac
+exit 0

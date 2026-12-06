@@ -1,0 +1,63 @@
+Source: ubton-desktop
+Section: x11
+Priority: optional
+Maintainer: Ubton OS Developers <jigneshshukla212@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/ubton-os/ubton-desktop
+Rules-Requires-Root: no
+
+Package: ubton-desktop
+Architecture: all
+Depends: ${misc:Depends},
+ icewm,
+ tint2,
+ rofi,
+ pcmanfm,
+ gvfs,
+ gvfs-backends,
+ udisks2,
+ lxterminal,
+ mousepad,
+ gpicview,
+ xarchiver,
+ galculator,
+ scrot,
+ playerctl,
+ yad,
+ lightdm,
+ lightdm-gtk-greeter,
+ light-locker,
+ lxpolkit,
+ lxrandr,
+ upower,
+ network-manager-gnome,
+ pipewire,
+ pipewire-pulse,
+ wireplumber,
+ pavucontrol,
+ volumeicon-alsa,
+ bluez,
+ blueman,
+ fonts-inter,
+ fonts-dejavu-core,
+ fonts-liberation2,
+ fonts-noto-color-emoji,
+ papirus-icon-theme,
+ arc-theme,
+ gnome-themes-extra,
+ hicolor-icon-theme,
+ shared-mime-info,
+ desktop-file-utils,
+ xdg-utils,
+ xdg-user-dirs,
+ xwallpaper,
+ x11-xserver-utils,
+ dbus-x11,
+ default-dbus-session-bus | dbus-session-bus
+Recommends: ubton-firefox, plymouth, plymouth-themes
+Suggests: ubton-installer
+Description: Ubton OS desktop session
+ IceWM, tint2, rofi and PCManFM session tuned for machines with 1 GB of
+ RAM and a spinning disk, plus the Ubton branding, wallpapers, Plymouth
+ theme, GRUB theme, keyboard shortcuts and first-run experience.

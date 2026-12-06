@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+fi
+if command -v update-mime-database >/dev/null 2>&1; then
+    update-mime-database /usr/share/mime || true
+fi
+
+# The ISO build sets the default theme before initramfs is generated. This
+# keeps an installed system correct when ubton-desktop is installed later.
+if [ -d /usr/share/plymouth/themes/ubton ] && command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme ubton >/dev/null 2>&1 || true
+fi
+
+exit 0

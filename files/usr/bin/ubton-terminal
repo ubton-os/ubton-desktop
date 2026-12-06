@@ -1,0 +1,4 @@
+#!/bin/sh
+# Open the Ubton terminal.
+set -eu
+exec lxterminal "$@"

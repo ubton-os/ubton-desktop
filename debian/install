@@ -1,0 +1,9 @@
+files/etc/skel/    etc/
+files/etc/lightdm/ etc/
+files/etc/xdg/     etc/
+files/etc/profile.d/ etc/
+files/etc/default/ etc/
+files/usr/bin/     usr/
+files/usr/lib/     usr/
+files/usr/share/   usr/
+files/boot/grub    boot/

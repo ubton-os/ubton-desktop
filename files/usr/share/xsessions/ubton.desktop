@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Ubton
+Comment=Ubton OS Feather session
+Exec=ubton-session
+TryExec=ubton-session
+Type=Application
+DesktopNames=Ubton
+Keywords=ubton;icewm;light;
